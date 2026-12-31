@@ -1,19 +1,45 @@
-# ReviewGuard
+<div align="center">
 
-**Review integrity workbench** · Flask · BERT · Graph neural network
+# REVIEWGUARD
 
-A five-star review says *“Best ever! Highly recommend!”* Another describes how the battery held up after three weeks of commuting. ReviewGuard lets you compare the signals behind those reviews, see where the models disagree and decide which entries deserve a closer look.
+### Don't Trust the Rating. Trust the Analysis.
 
-[Live demo](https://ml-project-reviewguard.onrender.com/) · [Run locally](#run-locally) · [Read a verdict](#read-a-verdict) · [API](#api) · [Deployment](DEPLOYMENT.md)
+**BERT semantic analysis · Graph neural network · Heuristic signals**
 
-![ReviewGuard interface](static/screenshot.png)
+[Open the live workbench](https://ml-project-reviewguard.onrender.com/workbench) · [Performance](https://ml-project-reviewguard.onrender.com/reports) · [Docs](https://ml-project-reviewguard.onrender.com/docs)
 
-## Explore the live site
+</div>
 
-Open the [ReviewGuard demo](https://ml-project-reviewguard.onrender.com/) and choose **Open Workbench**. The landing page presents the BERT, graph and heuristic signals, then explains the three possible verdicts. Use **Performance** to inspect the displayed evaluation material and **Docs** for the site's guide. Check the model status and backend fields when interpreting a result, since availability can differ between deployments.
+![ReviewGuard workbench](static/screenshot.png)
 
-The site describes a hybrid score of 65% BERT, 35% graph analysis and a heuristic boost. Strong disagreement produces **UNVERIFIABLE**, prompting human review. Its example percentages and training figures describe the project and should not be treated as a guarantee for every review.
+ReviewGuard examines product reviews for patterns that may indicate manipulation. The [live site](https://ml-project-reviewguard.onrender.com/) presents a three-layer detector and lets you analyze a single review, a batch, or reviews from a supported product page.
 
+## Three layers. One verdict.
+
+| Layer | Signal |
+| --- | --- |
+| **BERT · Semantic** | Reviews the wording and context of the text. |
+| **GNN · Behavioral** | Adds a graph-based score using the project's review graph. |
+| **Heuristic engine** | Adjusts the score for patterns such as repeated words, excessive punctuation and vague superlatives. |
+
+The scoring pipeline combines **65% BERT + 35% GNN**, then adds a heuristic boost. The [landing page](https://ml-project-reviewguard.onrender.com/) shows example analyses and model comparisons. Visit [Performance](https://ml-project-reviewguard.onrender.com/reports) for the project's displayed evaluation material.
+
+## Not just FAKE or GENUINE.
+
+| Verdict | What it means |
+| --- | --- |
+| **FAKE** | The combined fraud risk score exceeds 0.35 and the models broadly agree. |
+| **GENUINE** | The score is 0.35 or lower and the models broadly agree. |
+| **UNVERIFIABLE** | The BERT and GNN scores differ by at least 0.35, so the review needs a closer look. |
+
+These are model outputs for review triage. They do not establish the identity or intent of a reviewer. Check the model backend in the result, since a deployment can use a fallback when BERT is unavailable.
+
+## Explore the site
+
+1. Open the [workbench](https://ml-project-reviewguard.onrender.com/workbench).
+2. Paste a review and, optionally, add its rating.
+3. Read the verdict with its reasons, model scores and disagreement value.
+4. Use batch analysis to compare several reviews or product analysis when the source page is accessible.
 
 ## Run locally
 
