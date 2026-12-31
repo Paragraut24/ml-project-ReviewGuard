@@ -1,16 +1,18 @@
 <div align="center">
 
-# REVIEWGUARD
+# ReviewGuard
 
-### Don't Trust the Rating. Trust the Analysis.
+**100% HYBRID DETECTOR SYSTEM**
 
-**BERT semantic analysis · Graph neural network · Heuristic signals**
+## Don't Trust the Rating.<br>Trust the Analysis.
 
-[Open the live workbench](https://ml-project-reviewguard.onrender.com/workbench) · [Performance](https://ml-project-reviewguard.onrender.com/reports) · [Docs](https://ml-project-reviewguard.onrender.com/docs)
+BERT semantic analysis · Graph neural network · Heuristic signals
+
+[Open Workbench](https://ml-project-reviewguard.onrender.com/workbench) · [Performance](https://ml-project-reviewguard.onrender.com/reports) · [Docs](https://ml-project-reviewguard.onrender.com/docs)
 
 </div>
 
-![ReviewGuard workbench](static/screenshot.png)
+> **Analysis report** · The landing page pairs its headline with a sample review and four signal cards for BERT, GNN, heuristic score and divergence. The sample is an illustration. Run your own review in the workbench for its result.
 
 ReviewGuard examines product reviews for patterns that may indicate manipulation. The [live site](https://ml-project-reviewguard.onrender.com/) presents a three-layer detector and lets you analyze a single review, a batch, or reviews from a supported product page.
 
@@ -34,12 +36,13 @@ The scoring pipeline combines **65% BERT + 35% GNN**, then adds a heuristic boos
 
 These are model outputs for review triage. They do not establish the identity or intent of a reviewer. Check the model backend in the result, since a deployment can use a fallback when BERT is unavailable.
 
-## Explore the site
+## Analysis Workbench
 
-1. Open the [workbench](https://ml-project-reviewguard.onrender.com/workbench).
-2. Paste a review and, optionally, add its rating.
-3. Read the verdict with its reasons, model scores and disagreement value.
-4. Use batch analysis to compare several reviews or product analysis when the source page is accessible.
+The [workbench](https://ml-project-reviewguard.onrender.com/workbench) has an **Evidence Input Buffer** beside a **Verdict Status** panel. Paste a review, optionally select a star rating, and choose **Execute Trace**. The panel shows the verdict, confidence, BERT, GNN and heuristic scores, plus model agreement and divergence.
+
+**Sample Test Cases** offer Fake Review, Genuine Review, Unverifiable and Spam Signals examples. Use the sidebar for **Reports**, **Docs** and **Settings**. Batch and product analysis are also available through the app and API.
+
+The landing page's sample report and a workbench run can show different numbers. Check each result's model status and backend when interpreting it.
 
 ## Run locally
 
