@@ -4,9 +4,16 @@
 
 A five-star review says *“Best ever! Highly recommend!”* Another describes how the battery held up after three weeks of commuting. ReviewGuard lets you compare the signals behind those reviews, see where the models disagree and decide which entries deserve a closer look.
 
-[Run locally](#run-locally) · [Read a verdict](#read-a-verdict) · [API](#api) · [Deployment](DEPLOYMENT.md)
+[Live demo](https://ml-project-reviewguard.onrender.com/) · [Run locally](#run-locally) · [Read a verdict](#read-a-verdict) · [API](#api) · [Deployment](DEPLOYMENT.md)
 
 ![ReviewGuard interface](static/screenshot.png)
+
+## Explore the live site
+
+Open the [ReviewGuard demo](https://ml-project-reviewguard.onrender.com/) and choose **Open Workbench**. The landing page presents the BERT, graph and heuristic signals, then explains the three possible verdicts. Use **Performance** to inspect the displayed evaluation material and **Docs** for the site's guide. Check the model status and backend fields when interpreting a result, since availability can differ between deployments.
+
+The site describes a hybrid score of 65% BERT, 35% graph analysis and a heuristic boost. Strong disagreement produces **UNVERIFIABLE**, prompting human review. Its example percentages and training figures describe the project and should not be treated as a guarantee for every review.
+
 
 ## Run locally
 
